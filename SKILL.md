@@ -68,6 +68,8 @@ npx shadcn@latest init
 
 CLI prompts for framework, TypeScript, paths, and theme preferences. This configures both shadcn/ui and Tailwind CSS.
 
+**Detect the Tailwind major version before writing any config.** Tailwind v4 is CSS-first (`@import "tailwindcss"` plus `@theme` in CSS; no `tailwind.config.js` needed), while v3 is configured through the JS config file. Writing v3 config for a v4 project (or the reverse) silently breaks the theme — check `package.json` / the existing CSS entry first.
+
 **Add components:**
 ```bash
 npx shadcn@latest add button card dialog form
@@ -334,3 +336,10 @@ export function LoginForm() {
 - Tailwind UI: https://tailwindui.com
 - Headless UI: https://headlessui.com
 - v0 (AI UI Generator): https://v0.dev
+
+## House adaptation — how lugas works
+
+- **Don't stall on interactive prompts.** `npx shadcn@latest init` asks questions; in agent runs pass explicit flags or accept the project's existing setup and proceed — a stalled prompt is not a result.
+- **Verify in the render.** After adding/styling components, open the page and screenshot desktop and mobile widths: check overflow, spacing rhythm, dark-mode contrast, and that utilities actually applied (a silently missing Tailwind build looks "fine" in code). Broken render = failed build.
+- Theme values (colors, fonts, radius) come from the project's design tokens / brand guidelines (see `design-system` and `brand` skills) — never hardcode an invented brand palette into `tailwind.config` or `@theme`.
+- Report briefly in casual Indonesian: components added, files touched, what the screenshots showed.
